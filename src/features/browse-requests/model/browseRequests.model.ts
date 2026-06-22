@@ -1,11 +1,15 @@
-// MODEL LAYER: types and constants only. No functions or hooks.
+export type SortOption = "newest" | "urgent" | "most-volunteers" | "almost-complete"
 
-export interface BrowseRequestsPageContent {
-  description: string
-  title: string
-}
+export const SORT_OPTIONS: { label: string; value: SortOption }[] = [
+  { label: "Newest first", value: "newest" },
+  { label: "Urgent first", value: "urgent" },
+  { label: "Most volunteers", value: "most-volunteers" },
+  { label: "Almost complete", value: "almost-complete" },
+]
 
-export const BROWSEREQUESTS_PAGE_CONTENT: BrowseRequestsPageContent = {
-  description: "Search, filters, and request cards will be implemented in a later phase.",
-  title: "Community requests",
+export interface BrowseStats {
+  totalRequests: number
+  activeRequests: number
+  totalVolunteers: number
+  categoriesCovered: number
 }
