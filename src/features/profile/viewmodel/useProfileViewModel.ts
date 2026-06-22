@@ -1,0 +1,5 @@
+import { useEffect, useState } from "react"
+import { mockUsers } from "../../../data/mockData"
+import { readStorage, STORAGE_KEYS, writeStorage } from "../../../lib/storage"
+
+export function useProfileViewModel(){const [profile,setProfile]=useState(()=>readStorage(STORAGE_KEYS.profile,mockUsers[0]));const [saved,setSaved]=useState(false);const [theme,setTheme]=useState<"light"|"dark">(()=>readStorage(STORAGE_KEYS.theme,"light"));const [language,setLanguage]=useState<"English"|"Filipino">(()=>readStorage(STORAGE_KEYS.language,"English"));useEffect(()=>{document.documentElement.dataset.theme=theme;writeStorage(STORAGE_KEYS.theme,theme)},[theme]);const setField=(field:string,value:string)=>setProfile((current)=>({...current,[field]:value}));const save=()=>{writeStorage(STORAGE_KEYS.profile,profile);writeStorage(STORAGE_KEYS.language,language);setSaved(true)};const toggleTheme=()=>setTheme((value)=>value==="light"?"dark":"light");const toggleLanguage=()=>setLanguage((value)=>value==="English"?"Filipino":"English");return{language,profile,save,saved,setField,theme,toggleLanguage,toggleTheme}}
