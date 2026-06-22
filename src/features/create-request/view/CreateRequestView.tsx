@@ -17,15 +17,27 @@ export function CreateRequestView() {
           <h1 className="section-title text-4xl sm:text-5xl">Let the community know.</h1>
         </div>
 
-        <Stepper
-          steps={vm.stepLabels}
-          activeStep={vm.step}
-          onStepClick={vm.setStep}
-          className="mb-10"
-        />
+        <div className="grid gap-12 lg:grid-cols-[250px_1fr_320px] items-start">
+          
+          <aside className="hidden lg:block pt-6">
+            <Stepper
+              steps={vm.stepLabels}
+              activeStep={vm.step}
+              onStepClick={vm.setStep}
+              direction="vertical"
+            />
+          </aside>
 
-        <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
-          <section className="rounded-[2rem] bg-[var(--bb-surface)] p-6 sm:p-9">
+          <div className="lg:hidden mb-8">
+            <Stepper
+              steps={vm.stepLabels}
+              activeStep={vm.step}
+              onStepClick={vm.setStep}
+              direction="horizontal"
+            />
+          </div>
+
+          <section className="rounded-[2rem] bg-white border border-[var(--bb-border)] shadow-sm p-8 sm:p-10">
             {vm.step === 1 ? (
               <div>
                 <h2 className="form-title">What kind of help do you need?</h2>

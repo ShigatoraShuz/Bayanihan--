@@ -1,82 +1,72 @@
 import { Search } from "lucide-react"
-import type { HelpCategory, Urgency } from "../../features/bayanihan-core/model/bayanihanCore.model"
-import { HELP_CATEGORIES, URGENCY_LEVELS } from "../../features/bayanihan-core/model/bayanihanCore.model"
-import { CategoryPill } from "../CategoryPill/CategoryPill"
+import type { HelpCategory } from "../../features/bayanihan-core/model/bayanihanCore.model"
+import { HELP_CATEGORIES } from "../../features/bayanihan-core/model/bayanihanCore.model"
 
 interface FilterBarProps {
   query: string
   onQueryChange: (q: string) => void
   category: HelpCategory | "All"
   onCategoryChange: (c: HelpCategory | "All") => void
-  urgency: Urgency | "All"
-  onUrgencyChange: (u: Urgency | "All") => void
-  sort: string
-  onSortChange: (s: string) => void
-  sortOptions: { label: string; value: string }[]
 }
 
 export function FilterBar({
-  category, onCategoryChange, onQueryChange, onSortChange, onUrgencyChange, query, sort, sortOptions, urgency,
+  category, onCategoryChange, onQueryChange, query
 }: FilterBarProps) {
   return (
-    <section className="bg-[var(--bb-navy)] text-white">
-      <div className="mx-auto max-w-7xl px-5 py-14 lg:px-8">
-        <p className="text-sm font-bold text-[var(--bb-yellow)]">Community request board</p>
-        <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">Let&rsquo;s help each other.</h1>
+    <section className="bg-[var(--bb-cream)] border-b border-[var(--bb-border)]">
+      <div className="mx-auto max-w-7xl px-5 py-10 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-8">
+        
+        {/* Left Side: Title */}
+        <div className="flex-1">
+          <h1 className="text-5xl font-black tracking-tight text-[var(--bb-navy)] leading-[1.1]">
+            Let&rsquo;s help <span className="text-[var(--bb-green)]">each other.</span>
+          </h1>
+          <p className="mt-3 text-lg font-medium text-[var(--bb-muted)]">
+            Find requests in your community.
+          </p>
+        </div>
 
-        <div className="mt-8 grid gap-3 rounded-2xl bg-white p-3 text-[var(--bb-navy)] shadow-xl sm:grid-cols-[1fr_auto_auto]">
-          <label className="flex items-center gap-3 px-3">
-            <Search size={20} />
-            <span className="sr-only">Search requests</span>
+        {/* Right Side: Search and Filters */}
+        <div className="flex-[1.5] flex flex-col gap-4">
+          <div className="flex items-center bg-white rounded-full border border-[var(--bb-border)] px-4 py-2 shadow-sm">
+            <Search size={20} className="text-[var(--bb-muted)]" />
             <input
-              className="min-h-12 w-full bg-transparent outline-none"
-              placeholder="Search a need or barangay"
+              className="flex-1 min-h-[40px] bg-transparent outline-none px-3 text-[var(--bb-navy)] placeholder:text-[var(--bb-muted)]"
+              placeholder="Search requests, needs, or locations..."
               value={query}
               onChange={(e) => onQueryChange(e.target.value)}
             />
-          </label>
-
-          <select
-            className="rounded-xl bg-[var(--bb-cream)] px-4 text-sm font-bold"
-            value={urgency}
-            onChange={(e) => onUrgencyChange(e.target.value as Urgency | "All")}
-            aria-label="Filter by urgency"
-          >
-            <option value="All">All urgency</option>
-            {URGENCY_LEVELS.map((level) => (
-              <option key={level} value={level}>{level}</option>
-            ))}
-          </select>
-
-          <select
-            className="rounded-xl bg-[var(--bb-cream)] px-4 text-sm font-bold"
-            value={sort}
-            onChange={(e) => onSortChange(e.target.value)}
-            aria-label="Sort requests"
-          >
-            {sortOptions.map((opt) => (
-              <option key={opt.value} value={opt.value}>{opt.label}</option>
-            ))}
-          </select>
-        </div>
-
-        <div className="mt-7 flex max-w-full gap-2 overflow-x-auto pb-2">
-          <CategoryPill
-            active={category === "All"}
-            onClick={() => onCategoryChange("All")}
-          >
-            All needs
-          </CategoryPill>
-          {HELP_CATEGORIES.map((item) => (
-            <CategoryPill
-              key={item}
-              active={category === item}
-              onClick={() => onCategoryChange(item)}
+            <div className="h-6 w-[1px] bg-[var(--bb-border)] mx-2"></div>
+            <select
+              className="bg-transparent text-sm font-bold text-[var(--bb-navy)] outline-none pr-2 cursor-pointer"
+              defaultValue="San Pablo City"
+              aria-label="Location"
             >
-              {item}
-            </CategoryPill>
-          ))}
+              <option value="San Pablo City">San Pablo City</option>
+              <option value="All Locations">All Locations</option>
+            </select>
+          </div>
+
+          <div className="flex flex-wrap gap-2 justify-end">
+            <button
+              onClick={() => onCategoryChange("All")}
+              className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors ${category === "All" ? "bg-[var(--bb-navy)] text-white" : "bg-white text-[var(--bb-navy)] border border-[var(--bb-border)] hover:border-[var(--bb-navy)]"}`}
+            >
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              All
+            </button>
+            {HELP_CATEGORIES.slice(0, 6).map((item) => (
+              <button
+                key={item}
+                onClick={() => onCategoryChange(item)}
+                className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors ${category === item ? "bg-[var(--bb-navy)] text-white" : "bg-white text-[var(--bb-navy)] border border-[var(--bb-border)] hover:border-[var(--bb-navy)]"}`}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
         </div>
+
       </div>
     </section>
   )

@@ -40,7 +40,14 @@ The following feature branches have been merged and pushed to `main`:
 - **Added:** Dedicated `RequestDetailsView` showing detailed metadata and status.
 - **Added:** Massive `BahayKuboProgress` interaction block highlighting required poles and volunteers.
 - **Added:** Right-sidebar components mapping "Status", "Needed By", and "Updates" comments list.
-- **Added:** Final polish and responsive visual QA for spacing and styling consistency matching `bayanihan_board_request_details.png`.
+
+### 8. `fix/ui-design-accuracy` (UI/UX Redesign)
+- **Fixed:** Completely redesigned the Top Navigation to perfectly match the design mocks (Logo, layout, variants for light/dark headers).
+- **Fixed:** Redesigned the Landing Page (`LandingView.tsx`) to match the exact hero section, search bar, and "Urgent needs" horizontal scroll rail.
+- **Fixed:** Redesigned the `RequestCard` to match the compact circular icon layout, with clean typography and right-aligned progress indicators.
+- **Fixed:** Overhauled `BrowseRequestsView` and `FilterBar` to match the exact layout requested (Cream background, left-aligned title, right-aligned search/filters).
+- **Fixed:** Redesigned `CreateRequestView` by migrating the horizontal `Stepper` to a vertical sticky sidebar.
+- **Fixed:** Restructured `RequestDetailsView` to match the single-column main content layout with the "BAYANIHAN BOARD" dark navy full-height sidebar.
 
 ---
 
